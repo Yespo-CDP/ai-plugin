@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "version": "0.5.1-dev.1",
+  "version": "0.5.1-dev.2",
   "files": {
     ".agents/plugins/marketplace.json": "50e295ea4491dfe8e3273bd7897f424d455225d32e8de51840979d1b76cf31b3",
-    ".claude-plugin/marketplace.json": "924740a2adcaef7f6068c5f90434742ae14ea8f4a487264a57d8d14bfd241623",
-    ".claude-plugin/plugin.json": "55016277c01c3105c0356f89d489117a37d25637c60dfdeb2c0647a3eaf05e11",
-    ".codex-plugin/plugin.json": "a4fdb04b2f20070b3e1fcace7ab760a444f85e166c23676282ad436fd81803ae",
+    ".claude-plugin/marketplace.json": "d46504cbf68c2acb6cde4ab18784fc608238484a329ab054d59f6cfd4318eff0",
+    ".claude-plugin/plugin.json": "9c35e82686e4293c175fdf13b38df02e3b447dcef5b6bd62af81cc9d6a91a566",
+    ".codex-plugin/plugin.json": "b90b290080b5b5f495144fa6e0e0bcc4e8d936cac9f515650e9e2bfc160917b0",
     ".mcp.json": "b9124fb0cd92811877e95692065c990131dd6ef82a61a57a0892a1dba38d4b7d",
-    "README.md": "83aac5e1852b6b0a1a58b9eb7971884bd410fb7108c12fb3ed83ca68baf2fc76",
+    "README.md": "12711c4f643bd87a47ad58941365268fedbae583d3d4a7b0f61952d7297bdd0b",
     "assets/icon.png": "8b3746ba5a2a93556a0e6e992e908db10f9551e9c2719fe6ecfb11d3792357de",
     "assets/logo.png": "8b3746ba5a2a93556a0e6e992e908db10f9551e9c2719fe6ecfb11d3792357de",
     "assets/logo.svg": "8a753e86280bf23b79e301c1244ff94793d6eb23a92dc28f45815403cc477009",
@@ -44,7 +44,7 @@
     "packages/segment-designer-sdk/dist/types.js": "01ae2a5b120382f9a648ced7ee8507493a134f216d100fc61600c6c9738235d2",
     "packages/segment-designer-sdk/package.json": "ddaf4878d7217ae21aa278ebe8c16ea1732889d3992648f7ba6d2182ada22ef9",
     "packages/segment-designer-sdk/provenance.json": "db7b9f50ddda7d7ea56eb4ff8e69d94dd5d4c2a530ee660cce4171a2c4d27445",
-    "skills/email-deliverability/SKILL.md": "eb8938ca37e471432a1dce5402d82a92decb4628f4325a8787632f6e082eb17e",
+    "skills/email-deliverability/SKILL.md": "d22d600273931b9d81ceb998c003b419cd2f0fa88aa948c9c3bea338e12e786e",
     "skills/email-deliverability/agents/openai.yaml": "23127e014b3a9c62aa2253a4725a9ae25342b8089b1a56867b6cc63b09a9ef6f",
     "skills/email-deliverability/scripts/audit_technical_setup.py": "f673558a728dd8de54a4933ec31ff3a3b049d9216fba1d1ca2da16aea739d83b",
     "skills/segment-designer/OPERATING_MANUAL.md": "4a0af847f722776e038a0824bf8611579ef61a60be12ccf17c9ba6bceae27e21",
@@ -150,8 +150,8 @@
     "skills/workflow-designer/references/prompts/catalogs/triggers/ReminderWishlist_omnichannel.md": "faa52b623e8a93b5707125377d355346eb9a26aab8efd4fa8c7cbed8d4c2bfb4",
     "skills/workflow-designer/references/provenance.json": "701b2196ae2529519367331e2790924d853e78bc9435a15959005a0fce744aba",
     "skills/workflow-designer/scripts/prepare_update.py": "d09989e8cf9a891a0ec7b4188dae5f6874745ed86551f2ecebea5460ccc32ecb",
-    "skills/yespo-analytics/SKILL.md": "e24aa23b8f67083300260851c66bb7a1e812e89bf45d65e1c9a5064e65f18d65",
-    "skills/yespo-analytics/agents/openai.yaml": "827f4d802ffa58ff277ecdb4efce61183b0e46b7a6d10a35df24e6084cc835a4",
+    "skills/yespo-analytics/SKILL.md": "0b04a95279cb1aab0e75396b0e0b6722ce1244267b404befd2826b2aa6c22818",
+    "skills/yespo-analytics/agents/openai.yaml": "16e5c281305f86674b04520f9d9455a771a4bb0c8da9d06e1c8c4d14043d492e",
     "skills/yespo-analytics/references/metric-definitions.md": "c219ddc3d80ac89d6f1edb35222dc36a3f84df955c71459a39eee47c4f648460"
   }
 }

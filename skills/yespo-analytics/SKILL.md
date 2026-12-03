@@ -1,13 +1,13 @@
 ---
 name: yespo-analytics
-description: Read Yespo/eSputnik messaging, contact-base summary/status/growth, forms and Web Widget campaigns, true InApp, WEB/MOBILE recommendations, account orders and event analytics through the selected OAuth MCP connection. Inspect downloaded CSV/JSON reports and preserve native metric definitions and completeness.
+description: Read Yespo/eSputnik messaging, contact-base summary/status/growth, forms and Web Widget campaigns, true InApp, WEB/MOBILE recommendations, account orders and event analytics through the selected OAuth MCP connection. Inspect inline reports or authorized CSV/JSON exports and preserve native metric definitions and completeness.
 metadata:
   version: "0.3.1"
 ---
 
 # Yespo Analytics
 
-Read-only: query the selected Yespo/eSputnik OAuth MCP connection, inspect downloaded rows and metadata, and summarize. Share exports only when requested. Do not enable reporting features, change tracking, save segments, send messages or change settings to obtain analytics.
+Read-only: query the selected Yespo/eSputnik OAuth MCP connection, inspect the report and its coverage, and summarize. Share exports only when requested. Do not enable reporting features, change tracking, save segments, send messages or change settings to obtain analytics.
 
 ## Account and capabilities
 
@@ -35,7 +35,10 @@ Yespo and eSputnik have independently authenticated accounts. Use the account id
 
 Do not expand ordinary contact summary/status/growth into the entire RFM, cohort, tracked-group or history catalog. Use additional reports only for an explicit relevant question after checking schema/prerequisites. Disabled reports stay disabled. Campaign messaging is not a substitute for missing account-order, form, true InApp or recommendation tools.
 
-## Download, inspect, answer
+
+For an ordinary read, inspect the selected OAuth tool schema and request `response_view="summary"` when advertised. Use the report's exact filters, time bounds, currency, coverage and complete-result metrics. Follow inline continuation with the same selection and artifact digest. If the schema or summary cannot answer the question, use a fresh authorized export for that same scope and inspect it locally as described below. Stop the affected operation on denied access. Deliver a file only when requested.
+
+## Authorized export procedure
 
 1. Resolve the question, account and period; prefer native full-period aggregates for distinct contacts/rates. Respect advertised analytics limits of 10 calls per 60 seconds per tool; rank/filter downloaded data locally.
 2. Download manifest-supplied signed CSV/JSON URLs promptly into `output/yespo-analytics/` with a local HTTP/file tool. This installed plugin uses direct signed transfers: no publisher proxy, Slack caller, session descriptor, extracted browser cookies or copied account credentials.

@@ -21,11 +21,11 @@ This repo declares two independent MCP servers: `yespo` (`https://mcp.yespo.io`)
 
 ## Requirements
 
-The audit helper needs the `dnspython` package for DNS checks. If it exits with a `dnspython is required` error, install it first (for example `pip3 install dnspython`) and re-run the helper.
+For the local procedure, the audit helper needs the `dnspython` package for DNS checks. If it exits with a `dnspython is required` error, install it first (for example `pip3 install dnspython`) and re-run the helper.
 
 ## Workflow
 
-1. Call Yespo MCP `get_email_deliverability_setup` for the selected organization.
+1. Inspect the selected OAuth schema for `get_email_deliverability_setup`. When it advertises `include_audit`, call it with `include_audit=true` and answer from its `audit` object, including per-domain evidence and unavailable checks. Use the following local procedure for an authorized setup snapshot when the connected deployment lacks the shared audit. A denied setup read ends that audit.
 2. Save the MCP response under `output/email-deliverability/`, for example `setup_<orgId>_<UTC_TIMESTAMP>.json`.
 3. Resolve `scripts/audit_technical_setup.py` relative to this loaded `SKILL.md` file. Run that absolute path from the task workspace; do not assume the plugin root is the working directory or write output into its installed cache:
 
