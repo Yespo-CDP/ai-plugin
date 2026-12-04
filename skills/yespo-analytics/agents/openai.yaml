@@ -5,8 +5,9 @@ interface:
     Use the yespo-analytics skill on the selected Yespo/eSputnik OAuth MCP
     connection. Route contact summary/status/growth, forms, Web Widget campaigns,
     true InApp, App Inbox, WEB/MOBILE recommendations, account orders, messaging
-    and events to their own advertised read tools. Download signed CSV/JSON
-    directly; inspect rows and metadata and verify completeness before totals.
+    and events to their own advertised read tools. Request response_view=summary
+    when advertised. If the summary cannot answer the requested scope, inspect
+    the authorized matching CSV/JSON export and verify completeness before totals.
     Preserve native metric names, missing values, currency, status, dates and
     attribution definitions. Native revenue share and store report ratios do
     not establish reconciled same-order-period store contributions. Do not
