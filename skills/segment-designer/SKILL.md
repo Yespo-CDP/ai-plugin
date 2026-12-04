@@ -1,14 +1,14 @@
 ---
 name: segment-designer
-description: Inspect and explain saved segment audiences and rules, discover live segment definitions, prepare dynamic segment edits, or count an unsaved audience when the selected customer connection authorizes it.
+description: Inspect, count, create or change a Yespo/eSputnik dynamic audience using account-specific fields, event windows and exclusions.
 ---
 
-# Segment designer
+# Segment Designer
 
-For the active membership of a saved dynamic segment, read `get_segment_contacts` for that ID and report its active-contact total. For a static group use `get_group_contacts`. To estimate an unsaved rule, use the authorized `count_segment_contacts` operation. If the SDK cannot hydrate a saved rule, read its raw rules with the authorized `get_segment_schema` operation, explain the available schema and identify unresolved conditions. An edit requires successful hydration and validation.
+Use one selected organization. For the active membership of a saved group, use `get_segment_contacts` with its saved ID. Use `count_segment_contacts` only for unsaved rules or an explicitly requested estimate. If a stored aggregate cannot be converted, read `get_segment_schema` to explain it, resolve the labels and report any uncertainty. An edit requires a lossless conversion. For explicitly requested static membership work see [static membership](static-membership.md). Use [the operating manual](OPERATING_MANUAL.md) for rule resolution and recovery.
 
-Read [OPERATING_MANUAL.md](OPERATING_MANUAL.md) before segment work and the [SDK reference](references/client/SDK_API_REFERENCE.md) before writing a mutation. All authenticated reads and writes belong to the host's installed Yespo/eSputnik MCP OAuth connection. The bundled SDK runner only prepares local validated payloads; it cannot save or count contacts.
+For a saved segment call `get_segment` with its ID. Its default includes the complete editable UI schema and formula for a dynamic segment. Pass `include_schema` as false for metadata only. Read again when resuming an edit. Static segments have their own membership tools.
 
-Discover the tools and schemas on the selected connection first. Current Yespo/eSputnik MCP supports `create_dynamic_segment`, `update_dynamic_segment`, and `count_segment_contacts` through customer OAuth, subject to the selected organization's permissions and features. Use an available, authorized operation for the requested task; if it is missing or denied, report that actual restriction. Historical access notes in pinned references do not override live discovery. Never obtain an agent token, switch to another organization, or bypass permissions to complete an operation.
+Use `list_segment_definitions` with the segment ID when editing. Narrow by the desired category, field or event. Inspect detailed definitions and supported operators before building a condition. Keep existing include, exclude and parameter groups and every unrelated condition. Supply complete UI-mode JSON in `schema`. Respect the account timezone. Resolve any ambiguous audience rule with the user.
 
-Keep one selected organization. Use live definitions and exact IDs, preserve untouched rules, check each SDK mutation, and inspect final Boolean formulas and warnings. Never report local preparation as a saved segment or a completed count. Pending, failed, denied, or missing counts are unavailable, not zero.
+Use `count_segment_contacts` to estimate without saving. Use `create_dynamic_segment` for a named new segment and `update_dynamic_segment` to replace the rules on the selected ID. Confirm the returned formula and verified receipt and re-read the saved schema. An unsupported stored aggregate rule needs a lossless editor conversion. Leave the segment intact when the model cannot be hydrated. For an ambiguous create, search by name before another write.

@@ -14,17 +14,21 @@ Discover the actual tools and their current input schemas before any mutation. R
 ## Read and plan
 
 1. Confirm the selected organization and request scope from current context. For edits, export the exact existing workflow with `get_workflow_export(workflow_id=...)`. Retain its `modelHash`, identity, name, tags, `paused`, `startConfig`, and `stopConfig`.
-2. The graph is in returned signed artifacts, not inline. Download only the exact returned artifact URL using the client's supported file retrieval, without forwarding OAuth headers to another origin or printing signed URLs. Read the original graph and configurations; if retrieval is unavailable, report that limitation rather than inferring structure.
-3. Read [OPERATING_MANUAL.md](OPERATING_MANUAL.md), then the [SDK API reference](references/client/SDK_API_REFERENCE.md) and exact catalog entries needed from [the catalog index](references/CATALOG_INDEX.md). These pinned files supply SDK schemas, not proof that a live account supports every block.
+2. Use `get_workflow_export(workflow_id, view="model")` to read every graph page. Follow each nextOffset with the same ID and the first page's expected_model_hash. Restart on a conflict. For a single oversized node, inspect the signed graph artifact for the same modelHash. Retrieve only the supplied signed URL, without account headers.
+3. Read [OPERATING_MANUAL.md](OPERATING_MANUAL.md), then the [SDK API reference](references/client/SDK_API_REFERENCE.md) and the exact block and configuration entries under `references/client/catalogs/`. These pinned files supply SDK schemas, not proof that a live account supports every block.
 4. Resolve messages, segments, event types, fields, and other references through available organization-scoped reads. Never invent IDs. Ask only for missing decisions that materially affect the requested result. A deliberately incomplete draft must be labeled incomplete, with missing assets named.
 
 A fully specified edit to one existing relative Timer can skip the full manual and read only the SDK reference and [Clock catalog](references/client/catalogs/blocks/Clock.md). Match the live node ID and branch. Check a connection with `sdk.findConnections({sourceId: knownSourceId, targetId: knownTargetId})` and its returned `id`; use `sourcePort.name` or `targetPort.name` only when a port check is needed. Returned connections have no `sourceId`/`targetId` fields, and raw `getSource()`/`getTarget()` return ports, not node IDs, despite the pinned interface declarations. Do not compare a port object with a string. Assert `waitTime === true`, `waitUntilDate === false`, and the expected existing duration/unit in code before changing only the requested fields with `sdk.updateShape`. Durations are positive integer strings; units are `Minutes`, `Hours`, `Days`, `Months`. Finish with `sdk.finish()`.
 
+For a bounded existing edit, review the resolved parameters and structure in one combined approval. Refresh the graph after approval and apply only the approved change. For new workflows and broad rewrites, review the skeleton first and the final parameters in a second approval. Preserve unrelated intervening edits and positions. A fully specified relative Timer change follows the focused procedure above.
+
 ## Apply through client MCP tools
+
+For a requested copy, read both source and paused destination on the same account, then use `copy_workflow(source_workflow_id, source_model_hash, workflow_id, expected_model_hash)`. Check the verified receipt and read the destination configuration and entire graph.
 
 For a new workflow, first check live workflow inventory for the intended identity and any earlier partial creation from this task. Create exactly one shell with `create_workflow(name=..., tags=...)`. Record its returned `workflowId` immediately. Export that shell, confirm `paused: true`, and retain its hash. Apply the planned SDK code via `update_workflow(workflow_id=..., expected_model_hash=..., code=...)`. Shell creation alone is not a completed workflow. Read back the same ID after updating.
 
-For an existing workflow, call `update_workflow` with the ID and hash from the export actually used to author the code. Send only one of `code` or `uploadSessionId`; this skill uses `code`. Do not pass helper-style `mode`, `createWorkflow`, camelCase `workflowId`, an idempotency key, revision, or other invented concurrency fields. The optional local `scripts/prepare_update.py` writes only this MCP argument object; it neither executes nor validates the SDK.
+For an existing workflow, call `update_workflow` with the ID and hash from the export actually used to author the code. Send only one of `code` or `uploadSessionId`; this skill uses `code`. Do not pass helper-style `mode`, `createWorkflow`, camelCase `workflowId`, an idempotency key, revision, or other invented concurrency fields.
 
 SDK code must preserve untouched graph, start/stop configuration, name, tags, and paused status. Use SDK mutations rather than hand-generating raw graph JSON. The remote service loads current state, executes and validates SDK code, and MCP checks the hash and verifies persistence. End code with `sdk.finish()`; local JavaScript syntax checks alone cannot establish SDK validity.
 
@@ -36,7 +40,28 @@ Claim a saved update only when `updated: true` and `verification.verified: true`
 
 Saved-definition verification (`verification.scope: "saved_definition"`) is separate from native save/deployment outcome. Inspect `saveOutcome` on create and update: `draft_only` can mean an invalid drawing was saved without replacing the deployed definition; `deployment_triggered` reports a native acknowledgement, not runtime execution. `runtimeVerified` remains false. Missing, lost, mismatched or contradictory native receipts leave the outcome unavailable even when graph readback confirms `updated: true`. Never infer validity or deployment from paused state, a matching graph, or `commitStatus: "committed"`; report the saved-definition and native outcome separately. Older responses without these fields provide no native-outcome evidence.
 
-For narrow edits, only documented absent-to-false SDK defaults may be treated as equivalent: `sendInTimeRange: false` on SendEmail and `useContactsTimeZone: false` on a non-date Clock. Preserve all existing values and other fields.
+For timer edits, compare the full graph and configuration. For the graph comparison, disregard only these exact top-level additions
+   when the field was absent in the original block and the block type is
+   unchanged. Compare JSON values with their types.
+
+   | Block | Default fields the editor may materialize |
+   | --- | --- |
+   | `esputnik.shape.Clock` with `waitTime: true` and `waitUntilDate: false` in both exports | `useContactsTimeZone: false`, `waitUntilType: "SPECIFIC_TIME"`, `hours: "10"`, `minutes: "00"`, `contactFieldId: ""`, `contextParameter: ""` |
+   | `esputnik.shape.SendEmail` | `sendInTimeRange: false`, `recipient: ""`, `contactId: ""`, `languageParam: ""`, `jsonParam: ""` |
+
+   The Clock fields configure date-based waits, which are off for a relative
+   Timer. The SendEmail fields leave its sending-hours option off and add no
+   recipient, language, or message data overrides. The editor can read legacy
+   settings from `userData` when a top-level field is absent. If a same-name
+   legacy entry exists in the original block, accept the addition only if
+   every such entry has the same value and JSON type as the default. For
+   Clock, also require that `cycle` is absent from `userData` before ignoring
+   added `hours` or `minutes`, and that `resolveTimeZone` is absent before
+   ignoring added `useContactsTimeZone`.
+   Preserve any existing field, including explicit nulls. Compare every other
+   graph field, including all other `userData` entries. If anything outside
+   these allowances differs, report what changed and what was verified.
+
 
 - `workflow_conflict`: re-read and reconcile the intended edit. Never merely replace the hash and replay old code.
 - `commitStatus: "unknown"`, lost responses, or unavailable read-back: retain the known ID and inspect live graph/configuration before any further mutation. Never recreate a known shell. If create's outcome is unknown without an ID, inspect live inventory and reconcile the same name/tags/task identity before another create; ambiguous matches require clarification.
