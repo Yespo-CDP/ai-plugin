@@ -25,37 +25,25 @@ The four skills contain Markdown only. The selected MCP connection runs the SDK,
 
 ## Install the candidate in Codex
 
-For the draft candidate in [PR #6](https://github.com/Yespo-CDP/ai-plugin/pull/6), register the GitHub branch as a plugin marketplace:
-
-```sh
-codex plugin marketplace add Yespo-CDP/ai-plugin --ref codex/full-v2-skill-cutover
-```
+Register the [candidate branch](https://github.com/Yespo-CDP/ai-plugin/pull/6) with `codex plugin marketplace add Yespo-CDP/ai-plugin --ref codex/full-v2-skill-cutover`.
 
 Open the desktop app's Plugins Directory, select **Yespo Plugins**, and install **Yespo** from that source. Refresh or restart the app if the source does not appear. Check that the installed version is `0.5.1-dev.5`, then start a new chat with this candidate enabled.
 
 Installations load a cached copy. After a candidate changes, refresh or reinstall it and check the installed version before testing. Availability varies by client; these steps follow the [official plugin packaging guidance](https://developers.openai.com/plugins/build/plugins).
 
-Only after this release is approved and merged into the default branch, use the stable repository source:
-
-```sh
-codex plugin marketplace add Yespo-CDP/ai-plugin
-```
+Only after this release is approved and merged into the default branch, use the stable repository source with `codex plugin marketplace add Yespo-CDP/ai-plugin`.
 
 Candidate test coverage and outstanding checks are tracked in the [PR checklist](https://github.com/Yespo-CDP/ai-plugin/pull/6).
 
 ## Claude Code test path
 
-Claude Code acceptance for this candidate is deferred. To test a local checkout of the candidate branch or its identical assembled directory:
-
-```sh
-claude --plugin-dir /absolute/path/to/yespo-release
-```
+Claude Code acceptance for this candidate is deferred. Test an assembled copy with `claude --plugin-dir /absolute/path/to/yespo-release`.
 
 The packaged skill names are `/yespo:email-deliverability`, `/yespo:yespo-analytics`, `/yespo:segment-designer` and `/yespo:workflow-designer`. See the [Claude Code plugin documentation](https://code.claude.com/docs/en/plugins) for client setup and plugin management instructions.
 
 ## Connect your account
 
-The package declares two OAuth connections in `.mcp.json`: `yespo` at `https://mcp.yespo.io` and `esputnik` at `https://mcp.esputnik.com`. Authenticate each connection you intend to use; authenticating one does not authorize the other. Follow the host's connection prompts. In Claude Code, inspect connections with `/mcp`.
+The package declares two OAuth connections in the Codex and Claude Code manifests, `yespo` at `https://mcp.yespo.io` and `esputnik` at `https://mcp.esputnik.com`. Authenticate each connection you intend to use; authenticating one does not authorize the other. Follow the host's connection prompts. In Claude Code, inspect connections with `/mcp`.
 
 Name the intended brand/account in your request when both connections are enabled. For example:
 

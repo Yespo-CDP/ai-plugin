@@ -9,8 +9,8 @@ Use the selected Yespo or eSputnik connection. Check the available tools, input 
 
 ## Read and plan
 
-1. Confirm the selected organization and request scope from current context. For edits, export the exact existing workflow with `get_workflow_export(workflow_id=...)`. Retain its `modelHash`, identity, name, tags, `paused`, `startConfig`, and `stopConfig`.
-2. Use `get_workflow_export(workflow_id, view="model")` to read every graph page. Follow each nextOffset with the same ID and the first page's expected_model_hash. Restart on a conflict. For a single oversized node, inspect the signed graph artifact for the same modelHash. Retrieve only the supplied signed URL, without account headers.
+1. Confirm the selected organization and request scope from current context. For edits, retain the first model page’s `workflowId`, `orgId`, `modelHash`, name, `tagNames`, `paused`, `startConfig` and `stopConfig`.
+2. Use `get_workflow_export(workflow_id, view="model")` to read every graph page. For each `nextOffset`, repeat the same ID and view with `offset=nextOffset` and `expected_model_hash` set to the first page’s `modelHash`. Restart on a conflict. If a single node exceeds the inline limit, call `get_workflow_export(workflow_id, view="artifacts")` without pagination. Use its `modelHash` if no page was returned. If the hash differs from a page already read, restart. Retrieve the matching signed graph without account headers.
 3. Consult the [workflow SDK methods](methods.md). For new designs confirm the trigger, audience, messages, delays, branch outcomes, re-entry and stop rules.
 4. Resolve identifiers through `get_organisation_info` and other available account lookups. Clarify missing decisions, references and unknown parameter shapes. Keep incomplete drafts inactive and identify missing assets.
 
@@ -20,11 +20,11 @@ For a bounded existing edit, review the resolved parameters and structure in one
 
 ## Apply changes
 
-For a requested copy, read the source and a distinct paused destination on the same account, then use `copy_workflow(source_workflow_id, source_model_hash, workflow_id, expected_model_hash)`. Check the verified receipt and read the destination configuration and entire graph.
+For a new inactive copy, create or reconcile this task’s own paused shell as described below. Use an existing destination only when the user explicitly identifies it and approves replacing its entire graph and start and stop settings. A paused workflow can still contain work the user wants to keep. Read the source and distinct paused destination from the same account. Call `copy_workflow(source_workflow_id, source_model_hash, workflow_id, expected_model_hash)` with both fresh hashes. Verify the receipt and compare the destination graph and settings with the source. Check that the destination retained its ID, name, tags and paused status. Do not follow a successful copy with another update.
 
-For a new workflow, first check live workflow inventory for the intended identity and any earlier partial creation from this task. Create exactly one shell with `create_workflow(name=..., tags=...)`. Record its returned `workflowId` immediately. Export that shell, confirm `paused: true`, and retain its hash. Apply the planned SDK code via `update_workflow(workflow_id=..., expected_model_hash=..., code=...)`. Shell creation alone is not a completed workflow. Read back the same ID after updating.
+Before creating any shell, first check live workflow inventory for the intended identity and any earlier partial creation from this task. Create exactly one shell with `create_workflow(name=..., tags=...)`. Record its returned `workflowId` immediately. Export that shell, confirm `paused: true`, and retain its hash. For a copy, use the copy procedure above. For a new design, apply the planned SDK code via `update_workflow(workflow_id=..., expected_model_hash=..., code=...)`. Shell creation alone is not a completed workflow. Read back the same ID after updating.
 
-For an existing workflow, call `update_workflow` with the ID and hash from the export actually used to author the code. Send only one of `code` or `uploadSessionId`; this skill uses `code`. Do not pass helper-style `mode`, `createWorkflow`, camelCase `workflowId`, an idempotency key, revision, or other invented concurrency fields.
+For a generic edit, call `update_workflow` with the ID and hash from the export actually used to author the code. Send only one of `code` or `uploadSessionId`; this skill uses `code`. Do not pass helper-style `mode`, `createWorkflow`, camelCase `workflowId`, an idempotency key, revision, or other invented concurrency fields.
 
 SDK code must preserve untouched graph, start/stop configuration, name, tags, and paused status. Use SDK mutations rather than hand-generating raw graph JSON. The remote service loads current state, executes and validates SDK code, and MCP checks the hash and verifies persistence. End code with `sdk.finish()`; local JavaScript syntax checks alone cannot establish SDK validity.
 
@@ -64,4 +64,4 @@ For timer edits, compare the full graph and configuration. For the graph compari
 - `workflow_editor_at_capacity`: only when explicitly classified as no execution/save, wait the returned `error.retryAfterSeconds` and retry the same arguments and original hash. Do not generalize this to arbitrary errors.
 - Other editor failures: inspect diagnostics; do not claim a save. A failure of update never proves an earlier create failed.
 
-The backend has no atomic conditional write and graph/config saves are separate. Hash checks reduce races; they do not guarantee transactional concurrency or rollback. Report the actual saved/draft/blocked status, workflow identity, inactive/active status, and unresolved prerequisites concisely.
+The product saves the graph and configuration separately. A concurrent edit can still land after the hash check. Report the actual saved/draft/blocked status, workflow identity, inactive/active status, and unresolved prerequisites concisely.

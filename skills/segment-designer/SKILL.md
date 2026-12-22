@@ -20,18 +20,7 @@ Use `list_segment_definitions` with the saved segment ID when editing. Narrow th
 
 Supply the complete UI model in `schema`. Omit storage-only `originOperator` and `aggregate.rule`. For custom profile fields use a null `columnId`, the definition's type and its numeric `profileInputId`. For example, when the live email field supports this operator, an email-domain filter has this shape.
 
-```json
-{
-  "include": {"relation":"AND","segments":[{"filter":{
-    "relation":"AND","negation":false,"conditions":[{
-      "column":{"columnId":"EMAIL","type":"EMAIL","profileInputId":null},
-      "operator":"CONTAINS","value":"@example.com","negation":false,"isValid":true
-    }]
-  }}]},
-  "exclude": {"relation":"AND","segments":[]},
-  "parameters": []
-}
-```
+`{"include":{"relation":"AND","segments":[{"filter":{"relation":"AND","negation":false,"conditions":[{"column":{"columnId":"EMAIL","type":"EMAIL","profileInputId":null},"operator":"CONTAINS","value":"@example.com","negation":false,"isValid":true}]}}]},"exclude":{"relation":"AND","segments":[]},"parameters":[]}`
 
 - Preserve AND/OR between cards and within filters, whole-card negation, nested conditions, exclusions and parameters.
 - Verify the account time zone. Use `DD/MM/YYYY` for dates. Convert new standard DATETIME values to UTC once in `DD/MM/YYYY HH:mm` format. Join the two DATE_TIME_RANGE endpoints with a comma. Keep custom field date-times local and leave existing values unchanged.

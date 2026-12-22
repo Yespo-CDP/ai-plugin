@@ -17,5 +17,17 @@
     "analytics",
     "segments",
     "workflows"
-  ]
+  ],
+  "mcpServers": {
+    "yespo": {
+      "type": "http",
+      "url": "https://mcp.yespo.io",
+      "timeout": 660000
+    },
+    "esputnik": {
+      "type": "http",
+      "url": "https://mcp.esputnik.com",
+      "timeout": 660000
+    }
+  }
 }

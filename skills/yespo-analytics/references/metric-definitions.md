@@ -12,7 +12,7 @@ Do not add currencies or infer currency from an account locale. Amounts and perc
 
 | Report | What it measures | What it does not establish |
 | --- | --- | --- |
-| Messaging `orders`, `revenue`, `cvr` | Native ecommerce attribution; message financial enrichment is matching date-bounded broadcast ORDER performance. | All-account orders, arbitrary event conversions, unique buyers, or currency (not exported in CSV). |
+| Messaging `orders`, `revenue`, `cvr` | Native ecommerce attribution from matching date-bounded broadcast ORDER performance for enriched messages. | All-account orders, arbitrary event conversions or unique buyers. Check `revenue_currency` and `revenue_by_send_date_currency` in the summary CSV. Older exports can omit currency. |
 | Account `orders` / `detail` | Primary account orders, including unattributed orders and current statuses. | Messaging channel from order `source`, or historical status as of period end. |
 | `campaign_purchases` | One native attributed purchase sidebar page in the explicit automatic/broadcast namespace. Dates filter message start, not order date. | Complete account revenue or verified complete attribution. Repeated order IDs can carry distinct costs; empty responses may conceal backend errors. |
 | `revenue` | Native account-order revenue aggregate, when available, under returned filters/date basis. | Availability when the feature is disabled; do not replace failure with zero or partial row sums. |
@@ -20,7 +20,7 @@ Do not add currencies or infer currency from an account locale. Amounts and perc
 | `store_totals` | Completed bounded traversal of primary orders, totals by currency/current status, including zero-cost orders. | A channel numerator, attribution coverage, a transactional snapshot or historical status reconstruction. |
 | `store_report_ratios` | Ratios of existing native channel ORDER counts/revenue to primary-store totals for the requested date arguments. | Reconciled same-order-period contribution, verified custom BI parity, unique-buyer conversion or causal uplift. |
 
-For `store_totals` and `store_report_ratios`, require explicit dates. They always traverse primary orders; no search/subset filters or offsets. `media_types` on ratios selects numerator channels only. Caps, duplicate IDs, missing amounts/currencies/statuses and failed pages must fail without partial totals/ratios. The default page size is `limit=20` orders and the default traversal cap is `max_pages=100`; `limit` can be configured up to 100 orders per page. Thus default settings cover at most 2,000 rows, while `limit=100` permits at most 10,000 within the same page cap; reaching a cap without verified exhaustion fails. A larger period needs complete disjoint primary-order date partitions with global identity reconciliation, not averaged percentages.
+For `store_totals` and `store_report_ratios`, require explicit dates. They always traverse primary orders; no search/subset filters or offsets. `media_types` on ratios selects numerator channels only. Caps, duplicate IDs, missing amounts/currencies/statuses and failed pages must fail without partial totals/ratios. The default page size is `limit=20` with at most 100 orders per page. With `max_pages=100`, the server can split a date range once into two disjoint intervals and apply the cap to each. Require verified exhaustion of every interval and reject duplicate order IDs. Never average partition ratios.
 
 ### Store report ratios: disclose both bases
 
