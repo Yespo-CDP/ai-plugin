@@ -1,6 +1,6 @@
 {
   "name": "yespo",
-  "version": "0.5.1-dev.5",
+  "version": "0.5.1-dev.6",
   "description": "Yespo and eSputnik workflows, dynamic segments, analytics and email deliverability audits",
   "author": {
     "name": "Yespo",
@@ -24,7 +24,7 @@
   "interface": {
     "displayName": "Yespo",
     "shortDescription": "Yespo's AI agent. Less clicking, more doing.",
-    "longDescription": "Work with Yespo or eSputnik through the selected account connection: workflow design, dynamic segments, analytics and email deliverability audits. This candidate includes exactly four skills. Each action requires live tool availability and account authorization; release acceptance remains incomplete. Email creation and editing skills are excluded.",
+    "longDescription": "Use your connected Yespo or eSputnik account to design workflows, manage dynamic segments, analyze results and audit email deliverability. Available actions depend on your account permissions.",
     "developerName": "Yespo",
     "category": "Marketing",
     "capabilities": [

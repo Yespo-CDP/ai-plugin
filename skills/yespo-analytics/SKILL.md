@@ -5,7 +5,8 @@ description: Read Yespo/eSputnik messaging, contact-base, widget, InApp, recomme
 
 # Yespo Analytics
 
-Start with a fresh report on the selected organization's authenticated Yespo or eSputnik connection.
+Use the selected Yespo or eSputnik connection. If the intended account is unclear, ask before calling any tool.
+Start with a fresh report for that organization.
 Prefer the server summary when it answers the requested question. When an authorized report exposes
 only a signed export or the summary lacks a supported metric, inspect its matching full CSV or JSON
 using the client’s signed file transfer. Keep temporary analysis files private. Deliver a file only on request.
@@ -22,7 +23,9 @@ or credential. Unknown and partial measurements must remain identifiable.
 
 ### Explicit file requests
 
-For file delivery or authorized analysis of missing summary evidence, obtain a fresh signed CSV or JSON for that request from the selected tool. Use the full signed artifact attached to the matching summary for complete form discovery or all recommendations on the chosen platform. For other scopes use the signed artifact from the current request or request the native export with matching filters, dates and native `limit`, omitting summary-only options. A full export preserves the native report. If the user also asks a question, answer it from the fresh report. Declare only requested files for delivery.
+Use the signed CSV attached to the matching messaging summary for currency or ranked metrics. The default messaging export omits currency columns and some ranking fields. If the required summary file or currency evidence is unavailable, say so. Never infer a currency.
+
+Use the full signed artifact attached to the matching summary for complete form discovery or all recommendations on the chosen platform. For other requests use the current signed file or request a fresh native export with matching filters, dates and native `limit`, omitting summary-only options. Answer any accompanying question from the fresh report. Deliver only requested files.
 
 Download only a signed artifact returned for the current request, using the client file interface. Keep the exact organization, selectors, expiry and digest. Never forward OAuth credentials to an artifact URL. Verify the byte count and SHA-256 against the matching manifest and parse the CSV or JSON before attaching a requested file. If the client cannot download or verify the file, report that limitation. Never expose a signed URL or its headers. A file path alone is insufficient for delivery.
 

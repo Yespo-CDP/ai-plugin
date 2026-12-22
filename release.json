@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "version": "0.5.1-dev.5",
+  "version": "0.5.1-dev.6",
   "files": {
     ".agents/plugins/marketplace.json": "50e295ea4491dfe8e3273bd7897f424d455225d32e8de51840979d1b76cf31b3",
-    ".claude-plugin/marketplace.json": "0c2ca97761d00507e8cd8b14e6a95dbdb48205a4ad341bdd391516e8de07cc5d",
-    ".claude-plugin/plugin.json": "7b0e249ba862c16d256b992f08ba6fadc3f4025f135250760ca97a210bddbecc",
-    ".codex-plugin/plugin.json": "45b9ace930a9f70560dfb1ae024ea183b3578196109dde07892f94c826b1ca6b",
+    ".claude-plugin/marketplace.json": "a697faee3159fcf17d3abfc3f22a0a2c5b1b6938bfe7fcc2403a73eef1dc2d24",
+    ".claude-plugin/plugin.json": "1b50782030c6eda786c986254756ee65df37a596b7ada1a72776be9595a16bb1",
+    ".codex-plugin/plugin.json": "3056556df4f0b04f99e8d5397ba437f9164311a6d187a3e538f0cb5eaaabf040",
     ".mcp.json": "f69dd9a421cb177f6e37c8db135a2ac032c4c88f4e7dbd8438d16f789698ebcc",
-    "README.md": "a920e2cdb08903d1da724d14d7719715d5d8dd1982c0e6668f2c55582e536577",
+    "README.md": "a86ccc627541eaef2ef179f9e8e0925cdb85d69c262a61cf1cd070d2c30d765d",
     "assets/icon.png": "8b3746ba5a2a93556a0e6e992e908db10f9551e9c2719fe6ecfb11d3792357de",
     "assets/logo.png": "8b3746ba5a2a93556a0e6e992e908db10f9551e9c2719fe6ecfb11d3792357de",
-    "skills/email-deliverability/SKILL.md": "3f261b75469d12b2b4429f2481e3ac06a8489588bf6ea3eb135158b3d9b82844",
-    "skills/segment-designer/SKILL.md": "c792fe7b8fdd047f19ddef04963da5c4ecbd24450f13a43e22de1b923ce4ae58",
+    "skills/email-deliverability/SKILL.md": "065acc33e64aa081d57b2d72cc171db85ae2a99efa5c3686d42e4b42d34406fd",
+    "skills/segment-designer/SKILL.md": "712dc602465aa06b233c362f2982c0d44f6ac1e25083dfce1b73cab393c9e9b6",
     "skills/segment-designer/static-membership.md": "5c65ffff8902a0be4fc3f30942d0ed956abda40da9cf695df1b399d1c00058ab",
-    "skills/workflow-designer/SKILL.md": "97876f6504b698b1942921a59f2f9f8fe4bea24bf4a2ccf95fc62f6ad58e29f1",
+    "skills/workflow-designer/SKILL.md": "9f47fd6c464dc1bc33cc7c76266a468c4bd41e02731e79f77155d96cd883be53",
     "skills/workflow-designer/methods.md": "ef0ecb1d8c602e60891692775e3ad963f0165a91c5e7d1bad2f6439e124890cf",
-    "skills/yespo-analytics/SKILL.md": "87072997f9f8b1a6d76ae5db8fcedac00a6ceeedeb23ae2dc22f01ec30214d86",
-    "skills/yespo-analytics/references/metric-definitions.md": "cddb7125a0430f8416b2997baae8b524e335def756fa88c9bbd5feb9d210e115"
+    "skills/yespo-analytics/SKILL.md": "36bfda90807f92ea60727067a1722848e901033ad81fe4f8ff9612ab8a0a1b45",
+    "skills/yespo-analytics/references/metric-definitions.md": "8edbaed0914dd7557c2eaf2b8d219806c9d5f854d6b32cce71211870cd842fd2"
   }
 }

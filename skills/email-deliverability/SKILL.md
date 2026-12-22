@@ -5,7 +5,7 @@ description: Inspect Yespo/eSputnik email sender, SPF, DKIM, DMARC, link domains
 
 # Email Deliverability
 
-Call `get_email_deliverability_setup(include_audit=true)` on the selected Yespo or eSputnik connection. Check that the response and `audit` both identify the selected `orgId`. Stop on an account mismatch. If no audit is available, report the limitation.
+Use the selected Yespo or eSputnik connection. If the intended account is unclear, ask before calling any tool. Call `get_email_deliverability_setup(include_audit=true)`. Check that the response and `audit` both identify the selected `orgId`. Stop on an account mismatch. If no audit is available, report the limitation.
 
 Use the server's status and evidence for each finding. Distinguish sender and Reply-To domains, DKIM selectors, SPF records for each configured domain, organizational DMARC, MX and short-link TLS. Report duplicate SPF records and monitoring-only DMARC as classified by the audit. Prioritize failures and warnings. Separate technical setup from inbox placement and reputation.
 

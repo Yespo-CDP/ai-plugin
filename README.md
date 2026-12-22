@@ -1,8 +1,6 @@
 # Yespo AI Plugin
 
-Use an AI assistant to audit email deliverability, analyze performance, prepare dynamic segments, and design workflows in Yespo or eSputnik. The plugin includes four skills and two independent account connections. Choose the connection for the account you want to work with; the Yespo name on a skill does not select the account.
-
-This repository contains installable releases of the Yespo plugin. This branch contains the unpublished **0.5.1-dev.5** candidate for Codex and Claude Code.
+Version **0.5.1-dev.6** includes four Markdown skills for Yespo and eSputnik. Versions marked `dev` are for review. Choose the account you want to use. The skill name alone does not select an account.
 
 ## Included skills
 
@@ -17,35 +15,27 @@ Email creation, editing, cloning, translation and onboarding skills are outside 
 
 ## Prerequisites
 
-- A plugin-capable Codex client, or Claude Code for the deferred compatibility test path below.
+- A plugin-capable Codex client or Claude Code.
 - A Yespo or eSputnik account and permission to use the requested features.
 - For file requests, a client that can download and verify signed exports or create the requested report.
 
 The four skills contain Markdown only. The selected MCP connection runs the SDK, DNS and TLS checks, and account operations. No local skill runtime is required.
 
-## Install the candidate in Codex
+## Install in Codex
 
-Register the [candidate branch](https://github.com/Yespo-CDP/ai-plugin/pull/6) with `codex plugin marketplace add Yespo-CDP/ai-plugin --ref codex/full-v2-skill-cutover`.
+For the stable release, register the marketplace with `codex plugin marketplace add Yespo-CDP/ai-plugin`. To test a draft, add `--ref` followed by the review branch name from the pull request.
 
-Open the desktop app's Plugins Directory, select **Yespo Plugins**, and install **Yespo** from that source. Refresh or restart the app if the source does not appear. Check that the installed version is `0.5.1-dev.5`, then start a new chat with this candidate enabled.
+In the desktop app’s Plugins Directory, select **Yespo Plugins** and install **Yespo**. Refresh the marketplace or reinstall after an update. Check that the installed version matches `release.json` on the selected branch and open a fresh chat. See the [Codex plugin guide](https://developers.openai.com/plugins/build/plugins).
 
-Installations load a cached copy. After a candidate changes, refresh or reinstall it and check the installed version before testing. Availability varies by client; these steps follow the [official plugin packaging guidance](https://developers.openai.com/plugins/build/plugins).
+## Claude Code
 
-Only after this release is approved and merged into the default branch, use the stable repository source with `codex plugin marketplace add Yespo-CDP/ai-plugin`.
-
-Candidate test coverage and outstanding checks are tracked in the [PR checklist](https://github.com/Yespo-CDP/ai-plugin/pull/6).
-
-## Claude Code test path
-
-Claude Code acceptance for this candidate is deferred. Test an assembled copy with `claude --plugin-dir /absolute/path/to/yespo-release`.
-
-The packaged skill names are `/yespo:email-deliverability`, `/yespo:yespo-analytics`, `/yespo:segment-designer` and `/yespo:workflow-designer`. See the [Claude Code plugin documentation](https://code.claude.com/docs/en/plugins) for client setup and plugin management instructions.
+To test the downloaded package, run `claude --plugin-dir /absolute/path/to/yespo-release`. The four skill names are `/yespo:email-deliverability`, `/yespo:yespo-analytics`, `/yespo:segment-designer` and `/yespo:workflow-designer`. See the [Claude Code plugin guide](https://code.claude.com/docs/en/plugins).
 
 ## Connect your account
 
-The package declares two OAuth connections in the Codex and Claude Code manifests, `yespo` at `https://mcp.yespo.io` and `esputnik` at `https://mcp.esputnik.com`. Authenticate each connection you intend to use; authenticating one does not authorize the other. Follow the host's connection prompts. In Claude Code, inspect connections with `/mcp`.
+Sign in separately for Yespo (`https://mcp.yespo.io`) and eSputnik (`https://mcp.esputnik.com`) using OAuth. Sign in only to the accounts you intend to use. Follow the host's connection prompts. In Claude Code, inspect connections with `/mcp`.
 
-Name the intended brand/account in your request when both connections are enabled. For example:
+When both connections are enabled, name the intended account in your request.
 
 - “Use Yespo to audit my email deliverability setup.”
 - “Use eSputnik to summarize messaging performance for the last seven days.”
@@ -54,8 +44,12 @@ Name the intended brand/account in your request when both connections are enable
 
 The assistant prepares segment changes against live account definitions and makes authorized live calls through the selected connection. Workflow changes use the server's SDK and are read back for verification. A saved workflow definition does not prove how existing participants will behave. Saving segment rules does not prove that saved membership has been recalculated.
 
+## Data and external services
+
+The selected service supplies account data to your AI client and processes authorized segment and workflow changes under your account permissions. Deliverability checks query public DNS and test TLS for relevant domains. For report downloads, your client may open a signed link returned by the service. Keep those links private. Your AI client applies its own data settings to the information it receives. See the [Yespo privacy policy](https://yespo.io/privacy-policy).
+
 ## Current limits
 
-Testing covers selected accounts and scenarios, not every report or role. Populated In-App and recommendation metrics remain unverified. Historical seen/not-seen conversion depends on available channel data and confirmed calculation rules. Financial reports retain their native attribution scope; they do not establish same-order-period contribution. See the packaged [metric definitions](skills/yespo-analytics/references/metric-definitions.md) for interpretation guidance.
+Testing covers selected accounts and scenarios. Claude Code acceptance is pending. Populated In-App and recommendation metrics remain unverified. Historical seen/not-seen conversion depends on available channel data and confirmed calculation rules. Financial reports retain their native attribution scope. Do not infer same-order-period contribution. See the packaged [metric definitions](skills/yespo-analytics/references/metric-definitions.md) for interpretation guidance.
 
 The root manifests, marketplace files, `skills/`, assets and this README form the installable payload. `release.json` records its version and SHA-256 file inventory. The public repository contains only this assembled output. Development notes, acceptance reports, tests and build scripts are maintained separately.

@@ -5,7 +5,7 @@ description: Inspect, create inactive drafts, and edit Yespo or eSputnik workflo
 
 # Workflow designer
 
-Use the selected Yespo or eSputnik connection. Check the available tools, input schemas and account permissions before writing. If a required operation is missing or denied, stop and explain the limitation.
+Use the selected Yespo or eSputnik connection. If the intended account is unclear, ask before calling any tool. Check the available tools, input schemas and account permissions before writing. If a required operation is missing or denied, stop and explain the limitation.
 
 ## Read and plan
 

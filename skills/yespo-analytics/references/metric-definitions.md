@@ -12,7 +12,7 @@ Do not add currencies or infer currency from an account locale. Amounts and perc
 
 | Report | What it measures | What it does not establish |
 | --- | --- | --- |
-| Messaging `orders`, `revenue`, `cvr` | Native ecommerce attribution from matching date-bounded broadcast ORDER performance for enriched messages. | All-account orders, arbitrary event conversions or unique buyers. Check `revenue_currency` and `revenue_by_send_date_currency` in the summary CSV. Older exports can omit currency. |
+| Messaging `orders`, `revenue`, `cvr` | Native ecommerce attribution from matching date-bounded broadcast ORDER performance for enriched messages. | All-account orders, arbitrary event conversions or unique buyers. Check `revenue_currency` and `revenue_by_send_date_currency` in the summary CSV. The default messaging export omits both columns. |
 | Account `orders` / `detail` | Primary account orders, including unattributed orders and current statuses. | Messaging channel from order `source`, or historical status as of period end. |
 | `campaign_purchases` | One native attributed purchase sidebar page in the explicit automatic/broadcast namespace. Dates filter message start, not order date. | Complete account revenue or verified complete attribution. Repeated order IDs can carry distinct costs; empty responses may conceal backend errors. |
 | `revenue` | Native account-order revenue aggregate, when available, under returned filters/date basis. | Availability when the feature is disabled; do not replace failure with zero or partial row sums. |

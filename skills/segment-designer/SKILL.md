@@ -5,12 +5,13 @@ description: Inspect saved Yespo or eSputnik segments, count active members or e
 
 # Segment Designer
 
-Use the selected organization's authorized MCP connection. Check available operations and their inputs. Resolve a saved name or group reference with `list_groups(query={"search":"name"})` and confirm a unique ID. Clarify ambiguous rules or targets. Respect missing tools, permissions and feature limits. A segment write requires a request for that change. Inspection, counting or onboarding alone gives no such authority.
+Use the selected Yespo or eSputnik connection. If the intended account is unclear, ask before calling any tool. Check available operations and their inputs. Resolve a saved name or group reference with `list_groups(query={"search":"name"})` and confirm a unique ID. Clarify ambiguous rules or targets. Respect missing tools, permissions and feature limits. A segment write requires a request for that change. Inspection, counting or onboarding alone gives no such authority.
 
 ## Choose the right read
 
 - **Saved membership.** Call `get_segment_contacts(segment_id, include_contacts=false)` for the active count. Only when requested, fetch contacts in pages of up to 100. Advance `offset` by `pagination.returned` while `hasMore` is true. Stop on zero progress. After editing rules, the saved count may still need **Recalculate** in the editor. Report freshness separately.
-- **Rules.** Call `get_segment(segment_id)` without `include_schema`. Explain inclusion, exclusions, negation, parameters and time windows. Distinguish an unspecified relation from an explicit AND. Analyze supplied JSON as provided. Return raw rules only when requested. For metadata alone set `include_schema=false`. Never submit stored rules as an editable model. If conversion is unsupported, use `get_segment_schema` only to explain the rules and flag uncertainties. Stop on denied access.
+- **Stored rules.** Use `get_segment_schema(segment_id)` to explain or return saved rules. Preserve missing or null relations separately from an explicit AND. The editor fills in defaults and can omit stored operator details. Date fields may include extra `normalizedValue` annotations. Explain inclusion, exclusions, negation, parameters and time windows. Return the schema only on request. Analyze supplied JSON as given.
+- **Editing.** Use `get_segment(segment_id)` without `include_schema`. For metadata alone pass `include_schema=false`. Never edit from stored rules, even if a revision is present. If conversion is unsupported, explain the limitation and leave the segment unchanged. Stop on denied access.
 - **Estimate.** Only for unsaved rules or a requested estimate, use `count_segment_contacts(schema)` without adding an active filter or saving a segment. Preserve `mediaChannels` and the formula. Accept a nonnegative integer `totalCount`, including zero, on success with no status or status `COMPLETED`. On error, denial, timeout, pending or invalid results report the count as unknown. Do not retry an uncertain calculation automatically.
 - **Static membership.** For explicit members or list changes follow [static membership](static-membership.md). Never infer a change from inspection or counting.
 
@@ -18,9 +19,11 @@ Use the selected organization's authorized MCP connection. Check available opera
 
 Use `list_segment_definitions` with the saved segment ID when editing. Narrow the search with `list_segment_definition_facets`. Resolve exact IDs with `list_segment_definitions(id=[...], include_details=true)` and report unresolved IDs. Inspect the selected definitions with `raw=true` for operator types, autocomplete controls and options. Skip unsupported operators. Resolve IDs in this account. Never approximate unsupported conditions, comparisons between aggregates or a custom formula that cannot round-trip.
 
-Supply the complete UI model in `schema`. Omit storage-only `originOperator` and `aggregate.rule`. For custom profile fields use a null `columnId`, the definition's type and its numeric `profileInputId`. For example, when the live email field supports this operator, an email-domain filter has this shape.
+Supply the complete UI model in `schema`. Omit storage-only `originOperator` and `aggregate.rule`. For custom profile fields use a null `columnId`, the definition's type and its numeric `profileInputId`.
 
-`{"include":{"relation":"AND","segments":[{"filter":{"relation":"AND","negation":false,"conditions":[{"column":{"columnId":"EMAIL","type":"EMAIL","profileInputId":null},"operator":"CONTAINS","value":"@example.com","negation":false,"isValid":true}]}}]},"exclude":{"relation":"AND","segments":[]},"parameters":[]}`
+For the exact domain `example.com`, use the following model only when the live catalog offers `EMAIL_DOMAIN` with `EQUALS`. An email field supporting `ENDS_WITH` can instead match the suffix `@example.com`. If neither operation is supported, stop. `CONTAINS` would also include `a@example.com.ua`.
+
+`{"include":{"relation":"AND","segments":[{"filter":{"relation":"AND","negation":false,"conditions":[{"column":{"columnId":"EMAIL_DOMAIN","type":"EMAIL_DOMAIN","profileInputId":null},"operator":"EQUALS","value":"example.com","negation":false,"isValid":true}]}}]},"exclude":{"relation":"AND","segments":[]},"parameters":[]}`
 
 - Preserve AND/OR between cards and within filters, whole-card negation, nested conditions, exclusions and parameters.
 - Verify the account time zone. Use `DD/MM/YYYY` for dates. Convert new standard DATETIME values to UTC once in `DD/MM/YYYY HH:mm` format. Join the two DATE_TIME_RANGE endpoints with a comma. Keep custom field date-times local and leave existing values unchanged.
