@@ -23,7 +23,7 @@ or credential. Unknown and partial measurements must remain identifiable.
 
 ### Explicit file requests
 
-Use the signed CSV attached to the matching messaging summary for currency or ranked metrics. The default messaging export omits currency columns and some ranking fields. If the required summary file or currency evidence is unavailable, say so. Never infer a currency.
+For ranked events, ranked messaging or messaging currency, use the signed CSV attached to the matching summary. Check the requested metric and row order before delivery. A default event export sorts by `count`, and a default messaging export omits currency columns and some ranking fields. If the matching CSV or required evidence is unavailable, report the limitation. Never infer a currency.
 
 Use the full signed artifact attached to the matching summary for complete form discovery or all recommendations on the chosen platform. For other requests use the current signed file or request a fresh native export with matching filters, dates and native `limit`, omitting summary-only options. Answer any accompanying question from the fresh report. Deliver only requested files.
 
@@ -105,7 +105,7 @@ Use the [metric definitions](references/metric-definitions.md) when interpreting
 - `get_events_analytics` groups only by event type.
 - Do not pass or invent `split_by_date` or `source`; those filters are not available on the live tool surface.
 - Event analytics row fields are `event_type_id`, `event_key`, `event_name`, `count`, `launched_workflows`, `stopped_workflows`, `contact_not_found`, and `parameter_errors`.
-- The default ranking is by `count` descending. For a different event metric, use summary `order_by` on an advertising tool, for example `parameter_errors`. Use the reported totals for the full selection and retain unknowns.
+- The default ranking is by `count` descending. If the tool supports ranking by another event metric, request it in the summary, for example `order_by="parameter_errors"`. Use the reported totals for the full selection and retain unknowns.
 - Use `get_event_types` to resolve event keys, event names, or event type IDs before querying event analytics when the user provides a name rather than an ID.
 - `get_event_types` returns metadata only. It does not return counts, trends, delivery metrics, orders, revenue, or failure diagnostics.
 
