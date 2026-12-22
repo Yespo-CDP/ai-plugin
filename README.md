@@ -2,7 +2,7 @@
 
 Use an AI assistant to audit email deliverability, analyze performance, prepare dynamic segments, and design workflows in Yespo or eSputnik. The plugin includes four skills and two independent account connections. Choose the connection for the account you want to work with; the Yespo name on a skill does not select the account.
 
-This repository contains installable releases of the Yespo plugin. The current PR branch contains the unpublished **0.5.1-dev.3** candidate. Codex testing covers selected scenarios and does not certify every operation or account. Release approval and client acceptance are separate from package verification. Claude Code packaging is included, but its acceptance testing is deferred. Gemini support is deferred.
+This repository contains installable releases of the Yespo plugin. The current PR branch contains the unpublished **0.5.1-dev.4** candidate. Codex testing covers selected scenarios and does not certify every operation or account. Release approval and client acceptance are separate from package verification. Claude Code packaging is included, but its acceptance testing is deferred. Gemini support is deferred.
 
 ## Included skills
 
@@ -19,18 +19,18 @@ Email creation, editing, cloning, translation and onboarding skills are outside 
 
 - A plugin-capable Codex client, or Claude Code for the deferred compatibility test path below.
 - A Yespo or eSputnik account and permission to use the requested features.
-- A host that can run local helpers and download temporary report/catalog files.
+- A host that can run local helpers and download temporary report files.
 - Python 3 for exporting deliverability reports from a completed technical audit. DNS and TLS checks execute on the selected MCP server.
 
 ## Install the candidate in Codex
 
-For the draft candidate in [PR #5](https://github.com/Yespo-CDP/ai-plugin/pull/5), register the GitHub branch as a plugin marketplace:
+For the draft candidate in [PR #6](https://github.com/Yespo-CDP/ai-plugin/pull/6), register the GitHub branch as a plugin marketplace:
 
 ```sh
-codex plugin marketplace add Yespo-CDP/ai-plugin --ref codex/yespo-release-qa
+codex plugin marketplace add Yespo-CDP/ai-plugin --ref codex/full-v2-skill-cutover
 ```
 
-Open the desktop app's Plugins Directory, select **Yespo Plugins**, and install **Yespo** from that source. Refresh or restart the app if the source does not appear. Check that the installed version is `0.5.1-dev.3`, then start a new chat with this candidate enabled.
+Open the desktop app's Plugins Directory, select **Yespo Plugins**, and install **Yespo** from that source. Refresh or restart the app if the source does not appear. Check that the installed version is `0.5.1-dev.4`, then start a new chat with this candidate enabled.
 
 Installations load a cached copy. After a candidate changes, refresh or reinstall it and check the installed version before testing. Availability varies by client; these steps follow the [official plugin packaging guidance](https://developers.openai.com/plugins/build/plugins).
 
@@ -40,7 +40,7 @@ Only after this release is approved and merged into the default branch, use the 
 codex plugin marketplace add Yespo-CDP/ai-plugin
 ```
 
-Candidate test coverage and outstanding checks are tracked in the [PR checklist](https://github.com/Yespo-CDP/ai-plugin/pull/5#qa-checklist).
+Candidate test coverage and outstanding checks are tracked in the [PR checklist](https://github.com/Yespo-CDP/ai-plugin/pull/6).
 
 ## Claude Code test path
 
@@ -69,4 +69,4 @@ The assistant prepares segment changes against live account definitions and make
 
 Testing covers selected accounts and scenarios, not every report or role. Populated In-App and recommendation metrics remain unverified. Historical seen/not-seen conversion depends on available channel data and confirmed calculation rules. Financial reports retain their native attribution scope; they do not establish same-order-period contribution. See the packaged [metric definitions](skills/yespo-analytics/references/metric-definitions.md) for interpretation guidance.
 
-The root manifests, marketplace files, `skills/`, `packages/`, assets and this README form the installable payload. `release.json` records its version and SHA-256 file inventory. The public repository contains only this assembled output. Development notes, acceptance reports, tests and build scripts are maintained separately.
+The root manifests, marketplace files, `skills/`, assets and this README form the installable payload. `release.json` records its version and SHA-256 file inventory. The public repository contains only this assembled output. Development notes, acceptance reports, tests and build scripts are maintained separately.
