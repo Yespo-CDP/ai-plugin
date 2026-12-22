@@ -5,8 +5,10 @@ description: Inspect Yespo/eSputnik email sender, SPF, DKIM, DMARC, link domains
 
 # Email Deliverability
 
-Call `get_email_deliverability_setup` and read its audit together with the account configuration. Distinguish configured sender and Reply-To domains, active DKIM selectors, return-path SPF, organizational DMARC and custom link domains. Use the returned DNS records, selector identities and TLS results to support each finding.
+Call `get_email_deliverability_setup(include_audit=true)` on the selected Yespo or eSputnik connection. Check that the response and `audit` both identify the selected `orgId`. Stop on an account mismatch. If no audit is available, report the limitation.
 
-Report verified, failed and unavailable checks with their domains and the reason given. A timeout or missing account-specific expected value leaves that check inconclusive. Separate sender authentication and link-domain configuration from inbox placement or reputation.
+Use the server's status and evidence for each finding. Distinguish sender and Reply-To domains, DKIM selectors, return-path SPF, organizational DMARC, MX and short-link TLS. Report duplicate SPF records and monitoring-only DMARC as classified by the audit. Prioritize failures and warnings. Separate technical setup from inbox placement and reputation.
 
-Select the authorized Yespo or eSputnik connection and call `get_email_deliverability_setup(include_audit=true)`. Use the returned server audit, including its completeness, timestamp and per-domain evidence. For requested Markdown and JSON, save the complete tool result to a workspace file and run `python3 scripts/audit_technical_setup.py --input <result.json> --organization-id <org-id> --output-dir output/email-deliverability` relative to this skill. Deliver the requested file through the client's file interface.
+Check `audit.generatedAt`, `summary.overallStatus`, the full `checks` list and its length against `summary.total`. Preserve `network.incomplete` and the reasons for any gaps. Missing evidence, timeouts and skipped checks remain inconclusive. Never present an incomplete audit as a clean result.
+
+When asked for files, use the client's file interface. Export the complete `audit` object unchanged for JSON. For Markdown include the organization, timestamp, overall status, counts, coverage gaps and every check's status, subject, title, message and recommendation when available. Verify the files against the response before sharing them. If the result is truncated or the client cannot deliver a file, explain what is unavailable.

@@ -24,7 +24,9 @@ or credential. Unknown and partial measurements must remain identifiable.
 
 For file delivery or authorized analysis of missing summary evidence, obtain a fresh signed CSV or JSON for that request from the selected tool. Use the full signed artifact attached to the matching summary for complete form discovery or all recommendations on the chosen platform. For other scopes use the signed artifact from the current request or request the native export with matching filters, dates and native `limit`, omitting summary-only options. A full export preserves the native report. If the user also asks a question, answer it from the fresh report. Declare only requested files for delivery.
 
-Download only a signed artifact returned for the current request, using the client file interface. Keep the exact organization, selectors, expiry and digest. Never forward OAuth credentials to an artifact URL. Verify the downloaded bytes against the manifest and parse the CSV or JSON before attaching a requested file. A file path alone is insufficient for delivery.
+Download only a signed artifact returned for the current request, using the client file interface. Keep the exact organization, selectors, expiry and digest. Never forward OAuth credentials to an artifact URL. Verify the byte count and SHA-256 against the matching manifest and parse the CSV or JSON before attaching a requested file. If the client cannot download or verify the file, report that limitation. Never expose a signed URL or its headers. A file path alone is insufficient for delivery.
+
+Use the [metric definitions](references/metric-definitions.md) when interpreting rates, attribution, orders or missing data.
 
 ## Report selection
 
@@ -118,5 +120,3 @@ Return the answer to the user. Provide a file only when requested and verified. 
 - Official Yespo MCP reference: <https://docs.yespo.io/reference/yespo-mcp-server>
 - Official campaign revenue behavior: <https://docs.yespo.io/docs/how-set-revenue-campaign>
 - Official workflow activity model: <https://docs.yespo.io/docs/workflow-management>
-
-For a client with shell-based file access, follow [signed artifact transfer](transfer.md).

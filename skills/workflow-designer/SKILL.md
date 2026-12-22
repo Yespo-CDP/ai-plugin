@@ -5,26 +5,22 @@ description: Inspect, create inactive drafts, and edit Yespo or eSputnik workflo
 
 # Workflow designer
 
-Use the installed client's selected Yespo/eSputnik MCP connection. Authentication and organization binding belong to that connection. Never ask for API keys, copy credentials, switch product endpoints, or invoke publisher infrastructure. No local browser, external designer agent, or service URL is required.
-
-## Capability check
-
-Discover the actual tools and their current input schemas before any mutation. Require `get_workflow_export` for reads, `create_workflow` for creation, and `update_workflow` accepting `workflow_id`, `expected_model_hash`, and `code` for SDK writes. Tool presence alone does not establish account permission or remote-editor readiness. Current Yespo/eSputnik MCP exposes workflow creation, updates, and upload preparation through customer OAuth, subject to organization permissions and feature availability. Historical restrictions at the reference pin are not the current access policy. Use discovered authorized operations; report actual missing or denied capabilities without acquiring an agent token or bypassing restrictions. If the deployed contract lacks SDK code, stop at a reviewable design rather than using an older upload-only contract or inventing fields.
+Use the selected Yespo or eSputnik connection. Check the available tools, input schemas and account permissions before writing. If a required operation is missing or denied, stop and explain the limitation.
 
 ## Read and plan
 
 1. Confirm the selected organization and request scope from current context. For edits, export the exact existing workflow with `get_workflow_export(workflow_id=...)`. Retain its `modelHash`, identity, name, tags, `paused`, `startConfig`, and `stopConfig`.
 2. Use `get_workflow_export(workflow_id, view="model")` to read every graph page. Follow each nextOffset with the same ID and the first page's expected_model_hash. Restart on a conflict. For a single oversized node, inspect the signed graph artifact for the same modelHash. Retrieve only the supplied signed URL, without account headers.
-3. Read [OPERATING_MANUAL.md](OPERATING_MANUAL.md), then the [SDK API reference](references/client/SDK_API_REFERENCE.md) and the exact block and configuration entries under `references/client/catalogs/`. These pinned files supply SDK schemas, not proof that a live account supports every block.
-4. Resolve messages, segments, event types, fields, and other references through available organization-scoped reads. Never invent IDs. Ask only for missing decisions that materially affect the requested result. A deliberately incomplete draft must be labeled incomplete, with missing assets named.
+3. Consult the [workflow SDK methods](methods.md). For new designs confirm the trigger, audience, messages, delays, branch outcomes, re-entry and stop rules.
+4. Resolve identifiers through `get_organisation_info` and other available account lookups. Clarify missing decisions, references and unknown parameter shapes. Keep incomplete drafts inactive and identify missing assets.
 
-A fully specified edit to one existing relative Timer can skip the full manual and read only the SDK reference and [Clock catalog](references/client/catalogs/blocks/Clock.md). Match the live node ID and branch. Check a connection with `sdk.findConnections({sourceId: knownSourceId, targetId: knownTargetId})` and its returned `id`; use `sourcePort.name` or `targetPort.name` only when a port check is needed. Returned connections have no `sourceId`/`targetId` fields, and raw `getSource()`/`getTarget()` return ports, not node IDs, despite the pinned interface declarations. Do not compare a port object with a string. Assert `waitTime === true`, `waitUntilDate === false`, and the expected existing duration/unit in code before changing only the requested fields with `sdk.updateShape`. Durations are positive integer strings; units are `Minutes`, `Hours`, `Days`, `Months`. Finish with `sdk.finish()`.
+For a fully specified relative Timer edit, match the live node ID and branch. Check a connection with `sdk.findConnections({sourceId: knownSourceId, targetId: knownTargetId})` and its returned `id`; use `sourcePort.name` or `targetPort.name` only when a port check is needed. Returned connections have no `sourceId`/`targetId` fields, and raw `getSource()`/`getTarget()` return ports, not node IDs. Do not compare a port object with a string. Assert `waitTime === true`, `waitUntilDate === false`, and the expected existing duration/unit in code before changing only the requested fields with `sdk.updateShape`. Durations are positive integer strings; units are `Minutes`, `Hours`, `Days`, `Months`. Finish with `sdk.finish()`.
 
 For a bounded existing edit, review the resolved parameters and structure in one combined approval. Refresh the graph after approval and apply only the approved change. For new workflows and broad rewrites, review the skeleton first and the final parameters in a second approval. Preserve unrelated intervening edits and positions. A fully specified relative Timer change follows the focused procedure above.
 
-## Apply through client MCP tools
+## Apply changes
 
-For a requested copy, read both source and paused destination on the same account, then use `copy_workflow(source_workflow_id, source_model_hash, workflow_id, expected_model_hash)`. Check the verified receipt and read the destination configuration and entire graph.
+For a requested copy, read the source and a distinct paused destination on the same account, then use `copy_workflow(source_workflow_id, source_model_hash, workflow_id, expected_model_hash)`. Check the verified receipt and read the destination configuration and entire graph.
 
 For a new workflow, first check live workflow inventory for the intended identity and any earlier partial creation from this task. Create exactly one shell with `create_workflow(name=..., tags=...)`. Record its returned `workflowId` immediately. Export that shell, confirm `paused: true`, and retain its hash. Apply the planned SDK code via `update_workflow(workflow_id=..., expected_model_hash=..., code=...)`. Shell creation alone is not a completed workflow. Read back the same ID after updating.
 
@@ -36,7 +32,7 @@ Creating/editing is separate from activation or sending. New shells are paused. 
 
 ## Verification and recovery
 
-Claim a saved update only when `updated: true` and `verification.verified: true`. Then export the same workflow and compare requested changes, graph nodes/connections by ID, references, start/stop configurations, metadata, and paused state. The returned `modelHash` should match the verified update result. If later state differs, report the discrepancy and reconcile; do not claim success from SDK execution alone.
+Claim a saved update only when `commitStatus: "committed"`, `updated: true` and `verification.verified: true` agree. Then export the same workflow and compare requested changes, graph nodes/connections by ID, references, start/stop configurations, metadata, and paused state. The returned `modelHash` should match the verified update result. If later state differs, report the discrepancy and reconcile; do not claim success from SDK execution alone.
 
 Saved-definition verification (`verification.scope: "saved_definition"`) is separate from native save/deployment outcome. Inspect `saveOutcome` on create and update: `draft_only` can mean an invalid drawing was saved without replacing the deployed definition; `deployment_triggered` reports a native acknowledgement, not runtime execution. `runtimeVerified` remains false. Missing, lost, mismatched or contradictory native receipts leave the outcome unavailable even when graph readback confirms `updated: true`. Never infer validity or deployment from paused state, a matching graph, or `commitStatus: "committed"`; report the saved-definition and native outcome separately. Older responses without these fields provide no native-outcome evidence.
 

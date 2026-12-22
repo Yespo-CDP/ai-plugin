@@ -1,4 +1,0 @@
-interface:
-  display_name: "Email Deliverability"
-  short_description: "Audit Yespo/eSputnik email setup with DNS and TLS checks."
-  default_prompt: "Use $email-deliverability to audit my selected Yespo/eSputnik account's email setup without changing anything."
