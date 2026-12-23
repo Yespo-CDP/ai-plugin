@@ -25,7 +25,11 @@ or credential. Unknown and partial measurements must remain identifiable.
 
 For ranked events, ranked messaging or messaging currency, use the signed CSV attached to the matching summary. Check the requested metric and row order before delivery. A default event export sorts by `count`, and a default messaging export omits currency columns and some ranking fields. If the matching CSV or required evidence is unavailable, report the limitation. Never infer a currency.
 
-Use the full signed artifact attached to the matching summary for complete form discovery or all recommendations on the chosen platform. For other requests use the current signed file or request a fresh native export with matching filters, dates and native `limit`, omitting summary-only options. Answer any accompanying question from the fresh report. Deliver only requested files.
+The signed native JSON preserves source order even when the summary is ranked. For a raw export, deliver the verified source unchanged. For a ranked file, use the client file interface to create a separate file in the matching summary's order and scope. Check IDs, metric values and order across the requested pages under one source digest. If you cannot produce or verify the ranking, explain the limitation and withhold the ranked file.
+
+For recommendation lists join `listItems[].id` to `data[].recomId`. For form discovery join `data.items[].id` to `data.analytics[].widgetId`. Use the full source for the selected platform or complete discovery. Rank measured rows only. Report measured and total items. For an all-items file, append the other items with unknown metrics and no rank. Never match rows by position.
+
+For other requests use the current signed file or request a fresh native export with matching filters, dates and native `limit`, omitting summary-only options. Answer any accompanying question from the fresh report. Deliver only requested files.
 
 Download only a signed artifact returned for the current request, using the client file interface. Keep the exact organization, selectors, expiry and digest. Never forward OAuth credentials to an artifact URL. Verify the byte count and SHA-256 against the matching manifest and parse the CSV or JSON before attaching a requested file. If the client cannot download or verify the file, report that limitation. Never expose a signed URL or its headers. A file path alone is insufficient for delivery.
 

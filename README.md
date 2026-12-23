@@ -1,6 +1,6 @@
 # Yespo AI Plugin
 
-Version **0.5.1-dev.6** includes four Markdown skills for Yespo and eSputnik. Versions marked `dev` are for review. Choose the account you want to use. The skill name alone does not select an account.
+Version **0.5.1-dev.7** includes four Markdown skills for Yespo and eSputnik. Versions marked `dev` are for review. Choose the account you want to use. The skill name alone does not select an account.
 
 ## Included skills
 
