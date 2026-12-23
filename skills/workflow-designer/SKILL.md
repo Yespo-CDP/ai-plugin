@@ -16,7 +16,7 @@ Use the selected Yespo or eSputnik connection. If the intended account is unclea
 
 For a fully specified relative Timer edit, match the live node ID and branch. Check a connection with `sdk.findConnections({sourceId: knownSourceId, targetId: knownTargetId})` and its returned `id`; use `sourcePort.name` or `targetPort.name` only when a port check is needed. Returned connections have no `sourceId`/`targetId` fields, and raw `getSource()`/`getTarget()` return ports, not node IDs. Do not compare a port object with a string. Assert `waitTime === true`, `waitUntilDate === false`, and the expected existing duration/unit in code before changing only the requested fields with `sdk.updateShape`. Durations are positive integer strings; units are `Minutes`, `Hours`, `Days`, `Months`. Finish with `sdk.finish()`.
 
-For a bounded existing edit, review the resolved parameters and structure in one combined approval. Refresh the graph after approval and apply only the approved change. For new workflows and broad rewrites, review the skeleton first and the final parameters in a second approval. Preserve unrelated intervening edits and positions. A fully specified relative Timer change follows the focused procedure above.
+For a bounded existing edit, review the resolved parameters and structure in one combined approval. Refresh the graph after approval and apply only the approved change. For new workflows and broad rewrites, confirm any unresolved design decisions or changes in scope before saving. A fully specified, authorized request needs no second approval. Preserve unrelated intervening edits and positions. A fully specified relative Timer change follows the focused procedure above.
 
 ## Apply changes
 
