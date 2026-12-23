@@ -2,11 +2,15 @@
   "mcpServers": {
     "yespo": {
       "type": "http",
-      "url": "https://mcp.yespo.io"
+      "url": "https://mcp.yespo.io",
+      "timeout": 660000,
+      "tool_timeout_sec": 660
     },
     "esputnik": {
       "type": "http",
-      "url": "https://mcp.esputnik.com"
+      "url": "https://mcp.esputnik.com",
+      "timeout": 660000,
+      "tool_timeout_sec": 660
     }
   }
 }

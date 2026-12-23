@@ -1,13 +1,14 @@
 {
   "name": "yespo",
   "description": "Yespo and eSputnik workflows, dynamic segments, analytics and email deliverability audits",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "author": {
     "name": "Yespo",
     "email": "dev@yespo.io"
   },
   "homepage": "https://github.com/Yespo-CDP/ai-plugin",
   "repository": "https://github.com/Yespo-CDP/ai-plugin",
+  "license": "UNLICENSED",
   "keywords": [
     "yespo",
     "esputnik",
@@ -17,5 +18,17 @@
     "analytics",
     "segments",
     "workflows"
-  ]
+  ],
+  "mcpServers": {
+    "yespo": {
+      "type": "http",
+      "url": "https://mcp.yespo.io",
+      "timeout": 660000
+    },
+    "esputnik": {
+      "type": "http",
+      "url": "https://mcp.esputnik.com",
+      "timeout": 660000
+    }
+  }
 }
