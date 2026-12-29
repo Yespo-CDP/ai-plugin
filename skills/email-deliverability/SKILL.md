@@ -1,14 +1,14 @@
 ---
 name: email-deliverability
-description: Inspect Yespo/eSputnik email sender, SPF, DKIM, DMARC, link domains and TLS for the connected account.
+description: Inspect Yespo/eSputnik email sender, SPF, DKIM, DMARC, link domains and TLS for the connected account. Export a requested Markdown or JSON audit.
 ---
 
 # Email Deliverability
 
-Use the selected Yespo or eSputnik connection. If the intended account is unclear, ask before calling any tool. Call `get_email_deliverability_setup(include_audit=true)`. Check that the response and `audit` both identify the selected `orgId`. Stop on an account mismatch. If no audit is available, report the limitation.
+If the intended account is unclear, ask before calling any tool. Call `get_email_deliverability_setup`. Set `include_audit=true` only if the tool offers it. Verify the setup and `audit` both identify the selected `orgId`. Stop on an account mismatch. If the audit is missing, explain the limitation.
 
-Use the server's status and evidence for each finding. Distinguish sender and Reply-To domains, DKIM selectors, SPF records for each configured domain, organizational DMARC, MX and short-link TLS. Report duplicate SPF records and monitoring-only DMARC as classified by the audit. Prioritize failures and warnings. Separate technical setup from inbox placement and reputation.
+Lead with failures and warnings, giving each domain, status and supporting evidence from the audit. Distinguish sender and Reply-To domains, DKIM selectors, SPF records, organizational DMARC, MX and link-domain TLS. Multiple SPF records on one domain are a separate finding from return-path IP authorization. Report monitoring-only DMARC as classified even when other checks are unavailable. Saved settings alone cannot establish one-click unsubscribe behavior in a delivered email, reputation or inbox placement.
 
-Check `audit.generatedAt`, `summary.overallStatus`, the full `checks` list and its length against `summary.total`. Verify every check has a subject, title, status and message. Preserve `network.incomplete` and the reasons for any gaps. Missing evidence, timeouts and skipped checks remain inconclusive. Never present an incomplete audit as a clean result.
+Check `audit.generatedAt`, `summary.overallStatus` and the full `checks` list against `summary.total`. Each check needs a subject, title, status and message. If `summary.complete=false` or `network.incomplete=true`, report incomplete coverage and `network.incompleteReasons` where available. Treat timeouts, missing evidence and skipped checks as inconclusive. Keep these findings in exports.
 
-When asked for files, use the client's file interface. Export the complete `audit` object unchanged for JSON. For Markdown include the organization, timestamp, overall status, counts, coverage gaps and every check's status, subject, title, message and recommendation when available. Verify the files against the response before sharing them. If the result is truncated or the client cannot deliver a file, explain what is unavailable.
+Export only requested files from that same audit. For JSON, put the entire unchanged `audit` object at the root. Exclude the surrounding account configuration. For Markdown include organization, timestamp, overall status, counts, coverage gaps and every check's status, subject, title, message and available recommendation. Verify the files against the response before sharing. Withhold an export if the payload is truncated, its identity or completeness cannot be verified, or file delivery is unavailable. Explain the gap.
